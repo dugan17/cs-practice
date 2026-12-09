@@ -36,3 +36,4 @@ def point_distance(p1, p2):
     arr1 = np.array(p1)
     arr2 = np.array(p2)
     return float(np.linalg.norm(arr1 - arr2))
+
