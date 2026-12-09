@@ -1,5 +1,11 @@
 import numpy as np
 
+def make_table(rows, cols):
+    # Создает матрицу заданного размера (заполненную нулями)
+    # Если по заданию нужны числа по порядку, замените строку на:
+    # return np.arange(rows * cols).reshape(rows, cols).tolist()
+    return np.zeros((rows, cols), dtype=int).tolist()
+
 def rectangle(matrix, r_start, r_end, c_start, c_end):
     arr = np.array(matrix)
     return arr[r_start:r_end, c_start:c_end].tolist()
@@ -30,10 +36,11 @@ def solve_system(A, b):
 
 def tensor_channel_mean(tensor):
     arr = np.array(tensor)
-    return np.mean(arr, axis=0).tolist()
+    # axis=-1 означает усреднение по последнему измерению 
+    # (например, по пикселям в каждой строке)
+    return np.mean(arr, axis=-1).tolist()
 
 def point_distance(p1, p2):
     arr1 = np.array(p1)
     arr2 = np.array(p2)
     return float(np.linalg.norm(arr1 - arr2))
-
